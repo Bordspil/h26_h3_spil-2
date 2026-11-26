@@ -8,7 +8,7 @@
 ### Hvernig vinnur maður leikinn?
 til að vinna þarft þú að vera hraðari en hinn leikmanninn að ýta á takkann með ljósið. Ef þú nærð að ýta takkann undan hinum færðu +1 stig en ef þú nærð ekki færðu -1 (Ef þú ert með 0 stig missir þú ekkert). Þú þarft 5 stig til að vinna.  
   
-**tl;dr**
+#### tl;dr
 * Fyrstur að ná 5 stig vinnur.
 * til að fá stig þarftu að ýta á rétta takka með ljósin undan hinum.
 * ef þú nærð að ýta á réttan tíma færðu +1 stig
