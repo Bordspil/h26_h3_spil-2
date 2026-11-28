@@ -1,7 +1,7 @@
 # Smelltu fyrst! skýrsla
 
 ## Inngangur
-*"Smelltu fyrst!"* er borðspil fyrir tvo leikmenn sem við bjuggum til. Þetta borðspil er erfitt ef þú ert á móti einvherjum sem er með gott viðbragðstíma. **Spilið er eftir Nojus Gedvilas og Gabriel Vence.**
+*"Smelltu fyrst!"* er borðspil fyrir tvo leikmenn sem við bjuggum til. Þetta borðspil er erfitt ef þú ert á móti einvherjum sem er með góðann viðbragðstíma. **Spilið er eftir Nojus Gedvilas og Gabriel Vence.**
 
 ## Leik útskýring
 
