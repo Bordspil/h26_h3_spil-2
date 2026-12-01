@@ -9,7 +9,7 @@ pinnar= 2*8= 16+1=17+2=19
 ## Takkar:
 * takki 1 pin1 
 * takki2 pin2
-* takki3 pin 3
+* takki3 pin4
 * takki4 pin9
 * takki5 pin10
 * takki6 pin11
