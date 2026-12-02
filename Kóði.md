@@ -334,4 +334,5 @@ while True:
     # Bíður í 2 sekúndur svo fagnaðarlokin sjáist og heyrist áður en ytri lykkjan byrjar nýjan leik.
     sleep_ms(2000)
 
+
 ```
