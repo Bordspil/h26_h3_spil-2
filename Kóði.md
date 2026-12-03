@@ -8,7 +8,7 @@ from time import sleep_ms
 # Flytur inn randint til að velja handahófskennd ljós og tímalengdir svo leikmenn geti ekki lært mynstur.
 from random import randint
 # Flytur inn I2cLcd til að senda texta á 2x16 LCD-skjáinn í gegnum I2C-tenginguna.
-from i2c_lcd import I2cLcd
+from I2C_LCD import I2cLcd
 
 # Skilgreinir fjóra takka fyrir leikmann 1 sem innganga með Pin.PULL_UP; gildið er 1 í hvíld og 0 þegar takki er jarðtengdur við smell.
 p1_1 = Pin(1, Pin.IN, Pin.PULL_UP)
@@ -23,8 +23,8 @@ p2_3 = Pin(12, Pin.IN, Pin.PULL_UP)
 p2_4 = Pin(13, Pin.IN, Pin.PULL_UP)
 
 # Skilgreinir fjóra úttakspinna fyrir ljósin hjá leikmanni 1 (sæti 0–3 í p1_ljos).
-ljos1 = Pin(14, Pin.OUT)
-ljos2 = Pin(17, Pin.OUT)
+ljos1 = Pin(17, Pin.OUT)
+ljos2 = Pin(14, Pin.OUT)
 ljos3 = Pin(21, Pin.OUT)
 ljos4 = Pin(35, Pin.OUT)
 
@@ -45,7 +45,7 @@ neopixel = NeoPixel(Pin(47, Pin.OUT), fjoldi_led)
 
 # Setur upp hugbúnaðarstýrt I2C-ráp á pinnum 40 (SDA) og 42 (SCL) á 400 kHz og tengir 2x16 LCD-skjá á vistfangi 0x27.
 i2c = SoftI2C(sda=Pin(40), scl=Pin(42), freq=400000)
-lcd = I2cLcd(i2c, 0x3f, 2, 16)
+lcd = I2cLcd(i2c, 0x27, 2, 16)
 
 # Flokkar takka og ljós í sérlista fyrir hvorn leikmann (0–3) svo sama talan geti vísað í rétt ljós og réttan takka hjá hvorum um sig.
 p1_takkar = [p1_1, p1_2, p1_3, p1_4]
@@ -119,18 +119,17 @@ while True:
         i += 1
     neopixel.write()
 
-    # Byrjar báða leikmenn á 1 stigi og heldur sigurvegara á 0 þar til sigur- eða tapskilyrði virkjast.
-    stig1 = 1
-    stig2 = 1
+    # Byrjar báða leikmenn á 3 stigum og heldur sigurvegara á 0 þar til sigur- eða tapskilyrði virkjast.
+    stig1 = 3
+    stig2 = 3
     sigurvegari = 0
 
-    # Birtir upphafsstöðu stiganna á LCD-skjá og í úttaksglugga (serial) og bíður í 1,2 sekúndur.
+    # Birtir upphafsstöðu stiganna á LCD-skjánum og bíður í 1,2 sekúndur.
     lcd.clear()
     lcd.move_to(0, 0)
-    lcd.putstr("Byrja")
+    lcd.putstr("Byrja!")
     lcd.move_to(0, 1)
     lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
-    print("Byrja! Badir byrja med 1 stig.")
     sleep_ms(1200)
 
     # Lotulykkja: keyrir á meðan hvorugur hefur náð 10 stigum og enginn hefur fallið út á 0 stigum.
@@ -192,10 +191,9 @@ while True:
         p1_ljos[val1].value(0)
         p2_ljos[val2].value(0)
 
-        # Leikmaður 1 fær +1 stig fyrir réttan takka, skjátexti uppfærist og jákvæður tónn (850 Hz) heyrist.
+        # Leikmaður 1 fær +1 stig fyrir réttan takka, LCD-skjár uppfærist og jákvæður tónn (850 Hz) heyrist.
         if rett_p1:
             stig1 += 1
-            print("Leikmadur 1 far +1 stig")
             lcd.clear()
             lcd.move_to(0, 0)
             lcd.putstr("Leikmadur 1 +1!")
@@ -206,10 +204,9 @@ while True:
             sleep_ms(160)
             hatalari.duty(0)
 
-        # Leikmaður 2 fær +1 stig fyrir réttan takka, skjátexti uppfærist og tónn á 950 Hz heyrist.
+        # Leikmaður 2 fær +1 stig fyrir réttan takka, LCD-skjár uppfærist og tónn á 950 Hz heyrist.
         elif rett_p2:
             stig2 += 1
-            print("Leikmadur 2 far +1 stig")
             lcd.clear()
             lcd.move_to(0, 0)
             lcd.putstr("Leikmadur 2 +1!")
@@ -225,15 +222,18 @@ while True:
             if stig1 <= 0:
                 stig1 = 0
                 sigurvegari = 2
-                print("Leikmadur 1 var med 0 stig og tapar")
+                lcd.clear()
+                lcd.move_to(0, 0)
+                lcd.putstr("P1 0 stig -> tap")
+                lcd.move_to(0, 1)
+                lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
             else:
                 stig1 -= 1
-                print("Leikmadur 1 missir 1 stig")
-            lcd.clear()
-            lcd.move_to(0, 0)
-            lcd.putstr("Leikmadur 1 -1!")
-            lcd.move_to(0, 1)
-            lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
+                lcd.clear()
+                lcd.move_to(0, 0)
+                lcd.putstr("Leikmadur 1 -1!")
+                lcd.move_to(0, 1)
+                lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
             hatalari.freq(220)
             hatalari.duty(512)
             sleep_ms(280)
@@ -244,44 +244,26 @@ while True:
             if stig2 <= 0:
                 stig2 = 0
                 sigurvegari = 1
-                print("Leikmadur 2 var med 0 stig og tapar")
+                lcd.clear()
+                lcd.move_to(0, 0)
+                lcd.putstr("P2 0 stig -> tap")
+                lcd.move_to(0, 1)
+                lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
             else:
                 stig2 -= 1
-                print("Leikmadur 2 missir 1 stig")
-            lcd.clear()
-            lcd.move_to(0, 0)
-            lcd.putstr("Leikmadur 2 -1!")
-            lcd.move_to(0, 1)
-            lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
+                lcd.clear()
+                lcd.move_to(0, 0)
+                lcd.putstr("Leikmadur 2 -1!")
+                lcd.move_to(0, 1)
+                lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
             hatalari.freq(220)
             hatalari.duty(512)
             sleep_ms(280)
             hatalari.duty(0)
 
-        # Ef tíminn rennur út án viðbragða missa báðir 1 stig (eða tapa ef þeir eru þegar á 0 stigum).
+        # Ef enginn ýtir á takka áður en tíminn rennur út verða engar afleiðingar og stig haldast óbreytt.
         else:
-            print("Of seint! Badir missa 1 stig")
-            if stig1 <= 0:
-                stig1 = 0
-                sigurvegari = 2
-            else:
-                stig1 -= 1
-
-            if stig2 <= 0 and sigurvegari == 0:
-                stig2 = 0
-                sigurvegari = 1
-            elif stig2 > 0:
-                stig2 -= 1
-
-            lcd.clear()
-            lcd.move_to(0, 0)
-            lcd.putstr("Of seint! -1 badir")
-            lcd.move_to(0, 1)
-            lcd.putstr("P1:" + tolur[stig1] + "  P2:" + tolur[stig2])
-            hatalari.freq(260)
-            hatalari.duty(512)
-            sleep_ms(220)
-            hatalari.duty(0)
+            pass
 
         # Bíður eftir að öllum átta tökkum sé sleppt svo takki sem er enn haldið niðri telji ekki í næstu lotu.
         while True:
@@ -305,14 +287,12 @@ while True:
         elif stig2 >= 10:
             sigurvegari = 2
 
-    # Birtir sigurvegara og lokastig á LCD-skjá og í úttaksglugga.
+    # Birtir sigurvegara og lokastig á LCD-skjánum.
     lcd.clear()
     lcd.move_to(0, 0)
     if sigurvegari == 1:
-        print("Leikmadur 1 vann!")
         lcd.putstr("Leikmadur 1 vann!")
     else:
-        print("Leikmadur 2 vann!")
         lcd.putstr("Leikmadur 2 vann!")
 
     lcd.move_to(0, 1)
@@ -333,6 +313,7 @@ while True:
 
     # Bíður í 2 sekúndur svo fagnaðarlokin sjáist og heyrist áður en ytri lykkjan byrjar nýjan leik.
     sleep_ms(2000)
+
 
 
 ```
