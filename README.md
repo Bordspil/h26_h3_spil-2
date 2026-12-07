@@ -20,6 +20,9 @@ Leikurinn byrjar með lítið tónlist (intro) svo að leikmennirnir séu tilbú
 ### Hvað er spilið um?
 Þetta borðspil er fyrir tvo leikmenn. Spilið er fyrir þá sem vilja hafa gaman með vini sína og sjá hver er með betri viðbragðs tíma, en þú getur notað þetta líka til að bæta viðbragðstíma eða prófa viðbragðstímann þinn. Þetta borðspil getur verið auðvelt eða erfitt, fer eftir viðbragðstímanum þínum og líka hverjum þú ert á móti. 
 
+## Myndir
+![Hugmynd]()
+
 
 
   
