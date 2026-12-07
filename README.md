@@ -23,7 +23,7 @@ Leikurinn byrjar með lítið tónlist (intro) svo að leikmennirnir séu tilbú
 ## Myndir
 ![Hugmynd](LokaVerkefni1Myndir/IMG_20261124_141938.jpg)
 
-![Pappírsfrummgerð]()
+![Pappírsfrummgerð](LokaVerkefni1Myndir/IMG_20261126_105713.jpg)
 
 
 
