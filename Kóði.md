@@ -11,10 +11,10 @@ from random import randint
 from I2C_LCD import I2cLcd
 
 # Skilgreinir fjóra takka fyrir leikmann 1 sem innganga með Pin.PULL_UP; gildið er 1 í hvíld og 0 þegar takki er jarðtengdur við smell.
-p1_1 = Pin(1, Pin.IN, Pin.PULL_UP)
-p1_2 = Pin(2, Pin.IN, Pin.PULL_UP)
-p1_3 = Pin(3, Pin.IN, Pin.PULL_UP)
-p1_4 = Pin(9, Pin.IN, Pin.PULL_UP)
+p1_1 = Pin(4, Pin.IN, Pin.PULL_UP)
+p1_2 = Pin(15, Pin.IN, Pin.PULL_UP)
+p1_3 = Pin(7, Pin.IN, Pin.PULL_UP)
+p1_4 = Pin(16, Pin.IN, Pin.PULL_UP)
 
 # Skilgreinir fjóra takka fyrir leikmann 2 á nákvæmlega sama hátt til að tryggja samræmi og áreiðanlegan takkalestur beggja vegna.
 p2_1 = Pin(10, Pin.IN, Pin.PULL_UP)
@@ -23,8 +23,8 @@ p2_3 = Pin(12, Pin.IN, Pin.PULL_UP)
 p2_4 = Pin(13, Pin.IN, Pin.PULL_UP)
 
 # Skilgreinir fjóra úttakspinna fyrir ljósin hjá leikmanni 1 (sæti 0–3 í p1_ljos).
-ljos1 = Pin(17, Pin.OUT)
-ljos2 = Pin(14, Pin.OUT)
+ljos1 = Pin(14, Pin.OUT)
+ljos2 = Pin(17, Pin.OUT)
 ljos3 = Pin(21, Pin.OUT)
 ljos4 = Pin(35, Pin.OUT)
 
@@ -84,7 +84,7 @@ while True:
     lcd.move_to(0, 1)
     lcd.putstr("Byrja")
 
-    # Sendir bláa díóðu eftir allri rimunni eina í einu til að skapa kynningarhreyfingu.
+    # Sendir bláa ljos eftir allri rimunni eina í einu til að skapa kynningarhreyfingu.
     i = 0
     while i < fjoldi_led:
         neopixel[i] = (0, 150, 255)
@@ -94,10 +94,10 @@ while True:
         neopixel.write()
         i += 1
 
-    # Lýsir alla NeoPixel-rimuna græna til að gefa merki um að kynning sé að klárast.
+    # Lýsir alla NeoPixel-rimuna bláa til að gefa merki um að kynning sé að klárast.
     i = 0
     while i < fjoldi_led:
-        neopixel[i] = (0, 255, 100)
+        neopixel[i] = (0, 0, 255)
         neopixel.write()
         i += 1
 
@@ -301,7 +301,7 @@ while True:
     # Lýsir alla NeoPixel-rimuna gulu og spilar sigurstef til að fagna lokum leiksins.
     i = 0
     while i < fjoldi_led:
-        neopixel[i] = (255, 200, 0)
+        neopixel[i] = (0, 255, 0)
         i += 1
     neopixel.write()
 
@@ -313,6 +313,7 @@ while True:
 
     # Bíður í 2 sekúndur svo fagnaðarlokin sjáist og heyrist áður en ytri lykkjan byrjar nýjan leik.
     sleep_ms(2000)
+
 
 
 
